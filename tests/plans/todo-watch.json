@@ -1,0 +1,69 @@
+{
+  "name": "watch-add-complete-remove",
+  "steps": [
+    {
+      "event": "assert_count",
+      "target": "taskList",
+      "value": 0
+    },
+    {
+      "event": "set_text",
+      "target": "taskInput",
+      "value": "Buy milk"
+    },
+    {
+      "event": "click",
+      "target": "addButton"
+    },
+    {
+      "event": "wait",
+      "milliseconds": 3000
+    },
+    {
+      "event": "assert_count",
+      "target": "taskList",
+      "value": 1
+    },
+    {
+      "event": "assert_row_text",
+      "target": "taskList",
+      "row": 0,
+      "value": "Buy milk"
+    },
+    {
+      "event": "set_row_checked",
+      "target": "taskList",
+      "row": 0,
+      "value": true
+    },
+    {
+      "event": "assert_row_checked",
+      "target": "taskList",
+      "row": 0,
+      "value": true
+    },
+    {
+      "event": "assert_text",
+      "target": "summaryLabel",
+      "value": "0 remaining · 1 total"
+    },
+    {
+      "event": "wait",
+      "milliseconds": 2000
+    },
+    {
+      "event": "select_row",
+      "target": "taskList",
+      "row": 0
+    },
+    {
+      "event": "pointer_click",
+      "target": "removeButton"
+    },
+    {
+      "event": "assert_count",
+      "target": "taskList",
+      "value": 0
+    }
+  ]
+}

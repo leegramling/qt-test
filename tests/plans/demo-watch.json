@@ -1,0 +1,157 @@
+{
+  "name": "watch-address-book-validation-and-print",
+  "steps": [
+    {
+      "event": "assert_exists",
+      "target": "nameInput"
+    },
+    {
+      "event": "assert_count",
+      "target": "contactsTable",
+      "value": 0
+    },
+    {
+      "event": "click",
+      "target": "addContactButton"
+    },
+    {
+      "event": "assert_text",
+      "target": "statusLabel",
+      "value": "Name is required."
+    },
+    {
+      "event": "wait",
+      "milliseconds": 1200
+    },
+    {
+      "event": "set_text",
+      "target": "nameInput",
+      "value": "Ada Lovelace"
+    },
+    {
+      "event": "set_text",
+      "target": "emailInput",
+      "value": "bad-email"
+    },
+    {
+      "event": "click",
+      "target": "addContactButton"
+    },
+    {
+      "event": "assert_text",
+      "target": "statusLabel",
+      "value": "Enter a valid email address."
+    },
+    {
+      "event": "wait",
+      "milliseconds": 1200
+    },
+    {
+      "event": "set_text",
+      "target": "emailInput",
+      "value": "ada@example.com"
+    },
+    {
+      "event": "click",
+      "target": "addContactButton"
+    },
+    {
+      "event": "assert_text",
+      "target": "statusLabel",
+      "value": "Address is required."
+    },
+    {
+      "event": "wait",
+      "milliseconds": 1200
+    },
+    {
+      "event": "set_text",
+      "target": "addressInput",
+      "value": "12 Computing Lane"
+    },
+    {
+      "event": "set_text",
+      "target": "cityInput",
+      "value": "London"
+    },
+    {
+      "event": "assert_text",
+      "target": "nameInput",
+      "value": "Ada Lovelace"
+    },
+    {
+      "event": "assert_text",
+      "target": "emailInput",
+      "value": "ada@example.com"
+    },
+    {
+      "event": "assert_text",
+      "target": "addressInput",
+      "value": "12 Computing Lane"
+    },
+    {
+      "event": "click",
+      "target": "addContactButton"
+    },
+    {
+      "event": "assert_text",
+      "target": "statusLabel",
+      "value": "Contact added: Ada Lovelace"
+    },
+    {
+      "event": "assert_count",
+      "target": "contactsTable",
+      "value": 1
+    },
+    {
+      "event": "wait",
+      "milliseconds": 1200
+    },
+    {
+      "event": "assert_row_text",
+      "target": "contactsTable",
+      "row": 0,
+      "column": 0,
+      "value": "Ada Lovelace"
+    },
+    {
+      "event": "assert_row_text",
+      "target": "contactsTable",
+      "row": 0,
+      "column": 1,
+      "value": "ada@example.com"
+    },
+    {
+      "event": "assert_row_text",
+      "target": "contactsTable",
+      "row": 0,
+      "column": 2,
+      "value": "12 Computing Lane"
+    },
+    {
+      "event": "assert_row_text",
+      "target": "contactsTable",
+      "row": 0,
+      "column": 3,
+      "value": "London"
+    },
+    {
+      "event": "select_row",
+      "target": "contactsTable",
+      "row": 0
+    },
+    {
+      "event": "click",
+      "target": "printContactButton"
+    },
+    {
+      "event": "assert_text",
+      "target": "statusLabel",
+      "value": "Record: Ada Lovelace | ada@example.com | 12 Computing Lane | London"
+    },
+    {
+      "event": "wait",
+      "milliseconds": 1200
+    }
+  ]
+}

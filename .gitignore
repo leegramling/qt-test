@@ -2,3 +2,6 @@
 build/
 __pycache__/
 *.pyc
+
+# Local Qat application registration
+/applications.json

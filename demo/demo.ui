@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DemoWindow</class>
+ <widget class="QMainWindow" name="demoWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>760</width><height>560</height></rect></property>
+  <property name="windowTitle"><string>Demo — Address Book</string></property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item><widget class="QLabel" name="headingLabel"><property name="text"><string>Address Book</string></property><property name="font"><font><pointsize>20</pointsize><bold>true</bold></font></property></widget></item>
+    <item><widget class="QGroupBox" name="contactGroup"><property name="title"><string>Contact details</string></property>
+     <layout class="QFormLayout" name="contactForm">
+      <item row="0" column="0"><widget class="QLabel" name="nameLabel"><property name="text"><string>Name *</string></property><property name="buddy"><cstring>nameInput</cstring></property></widget></item>
+      <item row="0" column="1"><widget class="QLineEdit" name="nameInput"><property name="placeholderText"><string>Full name</string></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="emailLabel"><property name="text"><string>Email *</string></property><property name="buddy"><cstring>emailInput</cstring></property></widget></item>
+      <item row="1" column="1"><widget class="QLineEdit" name="emailInput"><property name="placeholderText"><string>name@example.com</string></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="addressLabel"><property name="text"><string>Address *</string></property><property name="buddy"><cstring>addressInput</cstring></property></widget></item>
+      <item row="2" column="1"><widget class="QLineEdit" name="addressInput"><property name="placeholderText"><string>Street address</string></property></widget></item>
+      <item row="3" column="0"><widget class="QLabel" name="cityLabel"><property name="text"><string>City</string></property><property name="buddy"><cstring>cityInput</cstring></property></widget></item>
+      <item row="3" column="1"><widget class="QLineEdit" name="cityInput"/></item>
+      <item row="4" column="1"><layout class="QHBoxLayout" name="buttonLayout"><item><widget class="QPushButton" name="addContactButton"><property name="text"><string>Add contact</string></property></widget></item><item><widget class="QPushButton" name="printContactButton"><property name="text"><string>Print selected record</string></property></widget></item></layout></item>
+     </layout></widget></item>
+    <item><widget class="QLabel" name="statusLabel"><property name="text"><string>Enter a contact to get started.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+    <item><widget class="QTableWidget" name="contactsTable"><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><column><property name="text"><string>Name</string></property></column><column><property name="text"><string>Email</string></property></column><column><property name="text"><string>Address</string></property></column><column><property name="text"><string>City</string></property></column></widget></item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar"><widget class="QMenu" name="fileMenu"><property name="title"><string>File</string></property><addaction name="exitAction"/></widget><widget class="QMenu" name="debugMenu"><property name="title"><string>Debug</string></property><addaction name="runTestAction"/></widget><addaction name="fileMenu"/><addaction name="debugMenu"/></widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="exitAction"><property name="text"><string>Exit</string></property><property name="menuRole"><enum>QAction::NoRole</enum></property></action>
+  <action name="runTestAction"><property name="text"><string>Run test…</string></property></action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

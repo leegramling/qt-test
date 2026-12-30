@@ -9,6 +9,7 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QTest>
+#include <QTableWidget>
 #include <QWidget>
 
 namespace {
@@ -81,6 +82,31 @@ QString execute(QWidget &root, const QJsonObject &step) {
         const auto expected = step.value("value").toString();
         return actual == expected ? QString() : fail(QString("text mismatch on %1: expected '%2', got '%3'").arg(target, expected, actual));
     }
+    if ((event == "select_row" || event == "assert_row_text" || event == "assert_count") && qobject_cast<QTableWidget *>(widget)) {
+        auto *table = qobject_cast<QTableWidget *>(widget);
+        if (event == "assert_count") {
+            const auto value = step.value("value");
+            if (!value.isDouble() || value.toDouble() < 0 || value.toDouble() != value.toInt(-1)) return fail("count must be a nonnegative integer");
+            return table->rowCount() == value.toInt() ? QString() : fail(QString("count mismatch on %1: expected %2, got %3").arg(target).arg(value.toInt()).arg(table->rowCount()));
+        }
+        const auto rowValue = step.value("row");
+        if (!rowValue.isDouble() || rowValue.toDouble() < 0 || rowValue.toDouble() != rowValue.toInt(-1)) return fail("row must be a nonnegative integer");
+        const int row = rowValue.toInt();
+        if (row >= table->rowCount()) return fail(QString("row %1 does not exist in %2").arg(row).arg(target));
+        if (event == "select_row") {
+            if (!table->isEnabled() || table->selectionMode() == QAbstractItemView::NoSelection) return fail("table is not selectable: " + target);
+            table->selectRow(row);
+            return {};
+        }
+        const auto columnValue = step.value("column");
+        if (!columnValue.isDouble() || columnValue.toDouble() < 0 || columnValue.toDouble() != columnValue.toInt(-1)) return fail("column must be a nonnegative integer");
+        const int column = columnValue.toInt();
+        if (column >= table->columnCount() || !table->item(row, column)) return fail("table cell does not exist: " + target);
+        if (!step.value("value").isString()) return fail("value must be a string");
+        const auto expected = step.value("value").toString();
+        const auto actual = table->item(row, column)->text();
+        return actual == expected ? QString() : fail(QString("cell text mismatch: expected '%1', got '%2'").arg(expected, actual));
+    }
     if (event == "select_row" || event == "assert_row_text" || event == "assert_count" || event == "set_row_checked" || event == "assert_row_checked") {
         auto *list = qobject_cast<QListWidget *>(widget);
         if (!list) return fail(event + " requires a list widget: " + target);
@@ -124,7 +150,7 @@ QString runQtPlan(QWidget &root, const QString &path) {
     if (error.error != QJsonParseError::NoError) return "invalid JSON: " + error.errorString();
     if (!doc.isObject()) return "plan must be an object";
     const auto plan = doc.object();
-    if (!plan.value("name").isString() || plan.value("name").toString().isEmpty()) return "plan requires a name";
+    if (!plan.value("name").isString() || plan.value("name").toString().isEmpty()) return "plan requires a nonempty 'name' field (choose a JSON test plan, not an application configuration)";
     if (!plan.value("steps").isArray()) return "plan requires a steps array";
     const auto steps = plan.value("steps").toArray();
     for (int i = 0; i < steps.size(); ++i) {

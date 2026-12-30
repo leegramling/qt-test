@@ -128,3 +128,25 @@ For widgets, the runners support `assert_exists`, `assert_missing`, `click`, `po
 For `QListWidget`, `assert_count` uses `value`; `select_row`, `assert_row_text`, `set_row_checked` and `assert_row_checked` use a zero-based `row` and, except for `select_row`, a `value`. The runners reject missing or duplicate names and disabled action targets. Their checks for incompatible widget types differ.
 
 This is a subset of the uipanel JSON format: list actions are Qt-specific, `type_text` uses a target and value, and frame timing and screenshots are not supported. The Qt Test runner processes pending Qt events between steps. An offscreen run does not validate native window behavior or whether the UI is visible on screen.
+
+## Demo address book: a runtime-loaded Qt Designer UI
+
+The separate **Demo** app loads [`demo/demo.ui`](demo/demo.ui) at runtime using `QUiLoader`. The UI file is embedded in the executable as a Qt resource; it can also be opened in Qt Designer. Its widgets, layouts, menus and actions have unique object names that are visible to Qat and the JSON runner. Build and launch it with:
+
+```sh
+cmake --build build
+./build/demo
+```
+
+Enter a name, email and address, optionally add a city, and click **Add contact**. The app reports validation errors in the window. Select a table row and click **Print selected record** to write it to the terminal and display it in the window. Contacts live in memory for the current session.
+
+Use **File → Exit** to close the app. **Debug → Run test…** opens a file chooser for a JSON plan, executes it against the currently open window, and reports success or the failing step in a dialog. Select [`tests/plans/demo-watch.json`](tests/plans/demo-watch.json) to see the test's pauses, or [`tests/plans/demo.json`](tests/plans/demo.json) for a fast run. Start with a fresh Demo window: the example checks that the contacts table is empty before adding a record. The test changes the live window and adds its example contact.
+
+The plan checks missing name, invalid email and missing address, fills the fields, adds the contact, checks all table cells and clicks **Print selected record**. `assert_count` and `select_row` support `QTableWidget`; for `assert_row_text`, specify both zero-based `row` and `column`. For automated, noninteractive execution, use:
+
+```sh
+QT_QPA_PLATFORM=offscreen ./build/demo --test-plan tests/plans/demo.json
+QT_QPA_PLATFORM=offscreen ctest --test-dir build -R '^demo_json_plan$' --output-on-failure
+```
+
+The Demo JSON plan currently uses the C++ Qt Test runner; table-specific actions have not been added to the Qat adapter. `Qt5::UiTools` and `Qt5::Test` are required to build Demo. The UI is embedded at build time, so rebuild after editing the `.ui` file.
